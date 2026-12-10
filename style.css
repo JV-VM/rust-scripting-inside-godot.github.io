@@ -20,7 +20,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-padding-block-start: 1.75rem; }
+html { scroll-padding-block-start: 6rem; }
 
 body {
   margin: 0;
@@ -159,10 +159,14 @@ kbd {
 
 main { min-width: 0; }
 .masthead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 1rem;
+  gap: .45rem 1rem;
   min-height: 4.65rem;
   padding: .7rem clamp(1.5rem, 3.75vw, 3.65rem);
   border-bottom: 1px solid var(--line);
@@ -170,8 +174,31 @@ main { min-width: 0; }
   color: var(--muted);
   font-size: .82rem;
 }
-.masthead span span { padding-inline: .5rem; color: #68758e; }
-.masthead > :last-child { font: 600 .75rem var(--mono); white-space: nowrap; }
+.masthead > span span { padding-inline: .5rem; color: #68758e; }
+.masthead-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem .9rem;
+}
+.masthead-version { font: 600 .75rem var(--mono); white-space: nowrap; }
+.language-switch {
+  display: flex;
+  gap: .15rem;
+  padding: .15rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+}
+.language-switch > * {
+  padding: .18rem .45rem;
+  border-radius: .25rem;
+  white-space: nowrap;
+}
+.language-switch [aria-current] {
+  background: #e9edf6;
+  color: var(--ink);
+  font-weight: 650;
+}
 
 .content {
   max-width: 86rem;
@@ -469,6 +496,7 @@ tr:nth-child(even) td { background: #f9faff; }
 }
 
 @media (max-width: 930px) {
+  html { scroll-padding-block-start: 6.5rem; }
   .layout { display: block; }
   .sidebar {
     position: static;

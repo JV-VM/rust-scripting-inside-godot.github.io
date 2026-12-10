@@ -6,6 +6,9 @@
   <meta name="description" content="Aprenda a instalar o Rust Scripting e traduzir scripts de GDScript para Rust no Godot, com exemplos de movimento, sinais, cenas e recursos.">
   <title>Godot Rust Scripting · Guia de uso</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="alternate" hreflang="pt-BR" href="./">
+  <link rel="alternate" hreflang="en" href="en/">
+  <script src="language-switch.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -62,7 +65,13 @@
     <main id="conteudo" tabindex="-1">
       <header class="masthead">
         <span>Documentação <span aria-hidden="true">/</span> Guia de uso</span>
-        <span>Godot 4.7.2</span>
+        <div class="masthead-tools">
+          <span class="masthead-version">Godot 4.7.2</span>
+          <nav class="language-switch" aria-label="Idioma">
+            <span lang="pt-BR" aria-current="page">Português</span>
+            <a href="en/" lang="en" hreflang="en" data-language-switch>English</a>
+          </nav>
+        </div>
       </header>
 
       <div class="content">
@@ -129,7 +138,7 @@
             <summary>Como gerar os ZIPs</summary>
             <div class="details-body" id="pacotes">
               <p>Na raiz de uma cópia do repositório no commit <code>cdeb62e</code>, execute <code>python3 addons/rust_scripting/tools/package_rust_plugin.py</code>. O comando cria os pacotes <code>-godot.zip</code> e <code>-install.zip</code> e seus checksums na pasta irmã <code>godot-rust-scripting-distribution/</code>.</p>
-              <p>Compare os checksums com o <a href="../releases/0.1.12-dev.43.json">registro do candidato 0.1.12-dev.43</a>.</p>
+              <p>Compare os checksums com o <a href="https://github.com/JV-VM/godot-rust-scripting/blob/a1a5cc16c15b80d88240c626919e8a62ccaf82d1/releases/0.1.12-dev.43.json">registro do candidato 0.1.12-dev.43</a>.</p>
             </div>
           </details>
           <details>
@@ -144,7 +153,7 @@
   <figcaption><span>Windows</span><strong>Terminal</strong></figcaption>
   <pre tabindex="0" aria-label="Windows · Terminal"><code>py<span class="w"> </span>install_rust_scripting.py<span class="w"> </span><span class="s2">&quot;C:\projetos\meu_jogo&quot;</span><span class="w"> </span>--godot<span class="w"> </span><span class="s2">&quot;C:\Godot\Godot.exe&quot;</span></code></pre>
 </figure>
-              <p>Para atualizar uma instalação existente com <code>--upgrade</code>, confira como verificar conflitos no <a href="../addons/rust_scripting/docs/UPGRADING.md">guia de atualização</a>.</p>
+              <p>Para atualizar uma instalação existente com <code>--upgrade</code>, confira como verificar conflitos no <a href="https://github.com/JV-VM/godot-rust-scripting/blob/cdeb62ea38c3aaf44fe628040d1bf238c6749de5/addons/rust_scripting/docs/UPGRADING.md">guia de atualização</a>.</p>
             </div>
           </details>
         </section>
@@ -654,11 +663,11 @@
           <h2>3D, herança e integração</h2>
           <div class="topic-grid">
             <article><h3>Movimento em 3D</h3><p>Use <code>CharacterBody3D</code> no cabeçalho e em <code>owner_as</code>. A velocidade é um <code>Vector3</code>. Com os mesmos controles do exemplo 2D, mova no plano X/Z e aplique gravidade em Y.</p><a href="#movimento-3d">Ver o callback</a></article>
-            <article><h3>Herança entre scripts</h3><p>Use <code>// godot-rust-extends: res://base_actor.rs</code> no filho. O ancestral define a classe nativa e cada arquivo tem sua <code>struct Script</code>. O pai recebe <code>ready</code> primeiro e o filho recebe <code>exit_tree</code> primeiro.</p><a href="../addons/rust_scripting/examples/guide/enemy.rs.example">Exemplo de script filho</a></article>
+            <article><h3>Herança entre scripts</h3><p>Use <code>// godot-rust-extends: res://base_actor.rs</code> no filho. O ancestral define a classe nativa e cada arquivo tem sua <code>struct Script</code>. O pai recebe <code>ready</code> primeiro e o filho recebe <code>exit_tree</code> primeiro.</p><a href="https://github.com/JV-VM/godot-rust-scripting/blob/cdeb62ea38c3aaf44fe628040d1bf238c6749de5/addons/rust_scripting/examples/guide/enemy.rs.example">Exemplo de script filho</a></article>
             <article><h3>Autoload e ferramentas</h3><p>Para um singleton, crie uma cena com um nó que já tenha o adaptador e registre a cena em <strong>Project Settings → Globals → Autoload</strong>. Acesse-a por <code>/root/Nome</code>. Para código ativo no editor, acrescente <code>tool</code> em <code>#[crate::rust_script(fields, tool)]</code>.</p></article>
             <article><h3>Construtores e estáticos</h3><p>Use <code>Default</code> para o estado inicial e <code>#[constructor]</code> para validar argumentos. No GDScript, use <code>load("res://enemy.rs").instantiate([5])</code> se o construtor recebe um nível, ou <code>invoke_static("nome", [arg])</code> no recurso do script para um método estático registrado.</p></article>
-            <article><h3>RPC e multiplayer</h3><p>O plugin expõe <code>rpc_config()</code> no contrato de script, junto à declaração dos métodos e tipos. O teste portátil cobre a troca entre dois processos locais.</p><a href="../addons/rust_scripting/docs/PORTABLE_PLUGIN.md">Contrato de multiplayer</a></article>
-            <article><h3>Propriedades e virtuals</h3><p>Use os hooks de propriedades dinâmicas para ajustar o Inspector em tempo de execução. Para uma virtual compatível, use <code>#[virtual_method]</code> e o nome da Godot, como <code>_get_tooltip</code> em <code>Control</code>.</p><a href="../addons/rust_scripting/docs/AUTHORING_API.md">Referência dos atributos do plugin</a></article>
+            <article><h3>RPC e multiplayer</h3><p>O plugin expõe <code>rpc_config()</code> no contrato de script, junto à declaração dos métodos e tipos. O teste portátil cobre a troca entre dois processos locais.</p><a href="https://github.com/JV-VM/godot-rust-scripting/blob/cdeb62ea38c3aaf44fe628040d1bf238c6749de5/addons/rust_scripting/docs/PORTABLE_PLUGIN.md">Contrato de multiplayer</a></article>
+            <article><h3>Propriedades e virtuals</h3><p>Use os hooks de propriedades dinâmicas para ajustar o Inspector em tempo de execução. Para uma virtual compatível, use <code>#[virtual_method]</code> e o nome da Godot, como <code>_get_tooltip</code> em <code>Control</code>.</p><a href="https://github.com/JV-VM/godot-rust-scripting/blob/cdeb62ea38c3aaf44fe628040d1bf238c6749de5/addons/rust_scripting/docs/AUTHORING_API.md">Referência dos atributos do plugin</a></article>
           </div>
           <details>
             <summary>Trecho de movimento 3D com CharacterBody3D</summary>
@@ -735,7 +744,7 @@
   <figcaption><span>Teste a biblioteca a partir da raiz do jogo</span><strong>Terminal</strong></figcaption>
   <pre tabindex="0" aria-label="Teste a biblioteca a partir da raiz do jogo · Terminal"><code>cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--manifest-path<span class="w"> </span>game_core/Cargo.toml</code></pre>
 </figure>
-          <p>Para trabalho pesado em paralelo, <code>crate::tasks::spawn_for</code> executa a computação com dados próprios (<code>Send</code>), e <code>try_take()</code> recolhe o resultado na thread principal. Mantenha <code>Gd&lt;T&gt;</code> e operações de cena nessa thread. Veja o <a href="../addons/rust_scripting/examples/guide/pathfinder.rs.example">exemplo de busca de caminho do pacote</a>.</p>
+          <p>Para trabalho pesado em paralelo, <code>crate::tasks::spawn_for</code> executa a computação com dados próprios (<code>Send</code>), e <code>try_take()</code> recolhe o resultado na thread principal. Mantenha <code>Gd&lt;T&gt;</code> e operações de cena nessa thread. Veja o <a href="https://github.com/JV-VM/godot-rust-scripting/blob/cdeb62ea38c3aaf44fe628040d1bf238c6749de5/addons/rust_scripting/examples/guide/pathfinder.rs.example">exemplo de busca de caminho do pacote</a>.</p>
         </section>
 
         <section id="depuracao" class="chapter">
@@ -743,7 +752,7 @@
           <dl class="checks">
             <div><dt>Rust não aparece em Attach Script</dt><dd>Confirme a ativação em Plugins, abra o painel Rust e use <strong>Build Editor</strong>. Reinicie o editor quando solicitado.</dd></div>
             <div><dt>Script antigo ou Inspector desatualizado</dt><dd>Salve e faça <strong>Build Rust</strong>, depois inicie um novo processo do jogo. Se o editor ainda usa a geração antiga após mudanças de campos, métodos ou sinais, use <strong>Build Editor</strong> e reinicie.</dd></div>
-            <div><dt>Erros de compilação ou execução</dt><dd>Leia a primeira mensagem do Cargo no painel Rust. Use <code>godot_print!</code>, <code>godot_warn!</code> e <code>godot_error!</code> para registrar o estado. Para pilhas nativas, configure GDB no Linux ou LLDB no Windows/macOS conforme o <a href="../addons/rust_scripting/docs/ITERATION_AND_DEBUGGING.md">guia de depuração</a>.</dd></div>
+            <div><dt>Erros de compilação ou execução</dt><dd>Leia a primeira mensagem do Cargo no painel Rust. Use <code>godot_print!</code>, <code>godot_warn!</code> e <code>godot_error!</code> para registrar o estado. Para pilhas nativas, configure GDB no Linux ou LLDB no Windows/macOS conforme o <a href="https://github.com/JV-VM/godot-rust-scripting/blob/cdeb62ea38c3aaf44fe628040d1bf238c6749de5/addons/rust_scripting/docs/ITERATION_AND_DEBUGGING.md">guia de depuração</a>.</dd></div>
             <div><dt>Distribuir o jogo</dt><dd>Crie o preset do sistema e arquitetura no Godot e instale os templates de exportação. Abra <strong>Rust → Tools → Export Rust bundle…</strong> para compilar a biblioteca do destino e reunir binário, PCK e dependências no ZIP. O pacote é publicado após as verificações do plugin.</dd></div>
           </dl>
           <details>
@@ -757,7 +766,7 @@
 <span class="w">  </span>--os<span class="w"> </span>linux<span class="w"> </span>--arch<span class="w"> </span>x86_64<span class="w"> </span>--preset<span class="w"> </span>Linux<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--output<span class="w"> </span>/caminho/fora/do/projeto/jogo.zip<span class="w"> </span>--bundle</code></pre>
 </figure>
-              <p>Consulte os requisitos por plataforma no <a href="../addons/rust_scripting/docs/EXPORTING.md">guia de exportação</a>.</p>
+              <p>Consulte os requisitos por plataforma no <a href="https://github.com/JV-VM/godot-rust-scripting/blob/cdeb62ea38c3aaf44fe628040d1bf238c6749de5/addons/rust_scripting/docs/EXPORTING.md">guia de exportação</a>.</p>
             </div>
           </details>
         </section>
@@ -772,9 +781,9 @@
             <li>O perfil documentado usa bibliotecas nativas. Web está fora da configuração do plugin. A cobertura de callbacks, plataformas e recursos depende da versão e do perfil.</li>
           </ul>
           <ul class="references">
-            <li><a href="../addons/rust_scripting/docs/GAME_DEVELOPMENT_GUIDE.md">Guia completo do plugin e exemplos do pacote</a></li>
-            <li><a href="../addons/rust_scripting/docs/SCRIPT_CONTRACT_MATRIX.md">Matriz de funcionalidades e suporte</a></li>
-            <li><a href="../releases/0.1.12-dev.43.json">Versão e verificações do candidato local</a></li>
+            <li><a href="https://github.com/JV-VM/godot-rust-scripting/blob/cdeb62ea38c3aaf44fe628040d1bf238c6749de5/addons/rust_scripting/docs/GAME_DEVELOPMENT_GUIDE.md">Guia completo do plugin e exemplos do pacote</a></li>
+            <li><a href="https://github.com/JV-VM/godot-rust-scripting/blob/cdeb62ea38c3aaf44fe628040d1bf238c6749de5/addons/rust_scripting/docs/SCRIPT_CONTRACT_MATRIX.md">Matriz de funcionalidades e suporte</a></li>
+            <li><a href="https://github.com/JV-VM/godot-rust-scripting/blob/a1a5cc16c15b80d88240c626919e8a62ccaf82d1/releases/0.1.12-dev.43.json">Versão e verificações do candidato local</a></li>
             <li><a href="https://docs.rs/godot/0.5.5/godot/">referência de godot-rust 0.5.5</a></li>
             <li><a href="https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html">Referência de GDScript do Godot</a></li>
           </ul>
